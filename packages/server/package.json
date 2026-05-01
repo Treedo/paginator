@@ -17,6 +17,26 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
+    },
+    "./adapters/http": {
+      "types": "./dist/adapters/http-core.d.ts",
+      "import": "./dist/adapters/http-core.js",
+      "require": "./dist/adapters/http-core.cjs"
+    },
+    "./adapters/express": {
+      "types": "./dist/adapters/express.d.ts",
+      "import": "./dist/adapters/express.js",
+      "require": "./dist/adapters/express.cjs"
+    },
+    "./adapters/fastify": {
+      "types": "./dist/adapters/fastify.d.ts",
+      "import": "./dist/adapters/fastify.js",
+      "require": "./dist/adapters/fastify.cjs"
+    },
+    "./adapters/hono": {
+      "types": "./dist/adapters/hono.d.ts",
+      "import": "./dist/adapters/hono.js",
+      "require": "./dist/adapters/hono.cjs"
     }
   },
   "files": ["dist", "README.md"],
@@ -35,7 +55,15 @@
   "dependencies": {
     "@paginatorika/core": "workspace:*"
   },
+  "peerDependencies": {
+    "postgres": "^3.4.0"
+  },
+  "peerDependenciesMeta": {
+    "postgres": { "optional": true }
+  },
   "devDependencies": {
+    "@types/node": "^20.16.11",
+    "postgres": "^3.4.4",
     "tsup": "^8.3.0",
     "typescript": "^5.6.3",
     "vitest": "^2.1.3"
