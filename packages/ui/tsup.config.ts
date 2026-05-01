@@ -8,5 +8,5 @@ export default defineConfig({
   clean: true,
   treeshake: true,
   target: 'es2022',
-  external: ['react'],
+  external: ['react', 'react-dom', '@tanstack/react-table', '@tanstack/react-virtual'],
 });

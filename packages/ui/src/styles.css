@@ -1,0 +1,308 @@
+/* @paginatorika/ui — базові стилі DataGrid.
+ *
+ * Жодних runtime-залежностей. Темізація через CSS Variables на корені
+ * `.ptk-grid[data-theme=...]` або через override на батьку.
+ *
+ * Імпортуй один раз у застосунку:
+ *   import '@paginatorika/ui/styles.css';
+ */
+
+.ptk-grid {
+  /* ── Theme variables (defaults: light) ──────────────────────────────── */
+  --ptk-bg: #ffffff;
+  --ptk-fg: #0f172a;
+  --ptk-muted: #64748b;
+  --ptk-border: #e2e8f0;
+  --ptk-row-hover: #f1f5f9;
+  --ptk-header-bg: #f8fafc;
+  --ptk-accent: #2563eb;
+  --ptk-accent-fg: #ffffff;
+  --ptk-skeleton: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%);
+  --ptk-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --ptk-row-h: 36px;
+  --ptk-header-h: 40px;
+  --ptk-font: 13px / 1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--ptk-bg);
+  color: var(--ptk-fg);
+  border: 1px solid var(--ptk-border);
+  border-radius: 6px;
+  overflow: hidden;
+  font: var(--ptk-font);
+  box-shadow: var(--ptk-shadow);
+  box-sizing: border-box;
+}
+
+.ptk-grid[data-theme="dark"] {
+  --ptk-bg: #0f172a;
+  --ptk-fg: #e2e8f0;
+  --ptk-muted: #94a3b8;
+  --ptk-border: #1e293b;
+  --ptk-row-hover: #1e293b;
+  --ptk-header-bg: #111827;
+  --ptk-accent: #3b82f6;
+  --ptk-accent-fg: #ffffff;
+  --ptk-skeleton: linear-gradient(90deg, #1e293b 0%, #334155 50%, #1e293b 100%);
+}
+
+.ptk-grid * {
+  box-sizing: border-box;
+}
+
+/* ── Toolbar (search + actions) ─────────────────────────────────────── */
+.ptk-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid var(--ptk-border);
+  background: var(--ptk-header-bg);
+}
+
+.ptk-search {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--ptk-border);
+  border-radius: 4px;
+  background: var(--ptk-bg);
+  color: var(--ptk-fg);
+  font: inherit;
+  outline: none;
+}
+.ptk-search:focus {
+  border-color: var(--ptk-accent);
+}
+
+/* ── Live banner ────────────────────────────────────────────────────── */
+.ptk-live-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--ptk-accent);
+  color: var(--ptk-accent-fg);
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: center;
+}
+.ptk-live-banner:hover {
+  filter: brightness(1.05);
+}
+
+/* ── Scroll container ───────────────────────────────────────────────── */
+.ptk-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+}
+
+/* ── Header (sticky) ────────────────────────────────────────────────── */
+.ptk-thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--ptk-header-bg);
+  border-bottom: 1px solid var(--ptk-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.ptk-tr-head {
+  display: flex;
+  align-items: stretch;
+  height: var(--ptk-header-h);
+}
+
+.ptk-tr-filters {
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid var(--ptk-border);
+}
+
+.ptk-th {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-weight: 600;
+  color: var(--ptk-fg);
+  border-right: 1px solid var(--ptk-border);
+  user-select: none;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ptk-th:last-child {
+  border-right: none;
+}
+.ptk-th[aria-sort] .ptk-sort {
+  margin-left: 4px;
+  opacity: 0.6;
+  font-size: 0.8em;
+}
+.ptk-th[aria-sort="ascending"] .ptk-sort,
+.ptk-th[aria-sort="descending"] .ptk-sort {
+  opacity: 1;
+}
+
+.ptk-th-filter {
+  padding: 4px 6px;
+  border-right: 1px solid var(--ptk-border);
+  display: flex;
+  align-items: center;
+}
+.ptk-th-filter:last-child {
+  border-right: none;
+}
+.ptk-th-filter input,
+.ptk-th-filter select {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--ptk-border);
+  border-radius: 3px;
+  background: var(--ptk-bg);
+  color: var(--ptk-fg);
+  font: inherit;
+  outline: none;
+}
+.ptk-th-filter input:focus,
+.ptk-th-filter select:focus {
+  border-color: var(--ptk-accent);
+}
+.ptk-th-filter-range {
+  display: flex;
+  gap: 4px;
+}
+.ptk-th-filter-range input {
+  min-width: 0;
+}
+
+/* ── Resize handle ──────────────────────────────────────────────────── */
+.ptk-resize-handle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+}
+.ptk-resize-handle:hover,
+.ptk-resize-handle.ptk-is-resizing {
+  background: var(--ptk-accent);
+  opacity: 0.6;
+}
+
+/* ── Body ───────────────────────────────────────────────────────────── */
+.ptk-tbody {
+  position: relative;
+  width: 100%;
+}
+
+.ptk-tr {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border-bottom: 1px solid var(--ptk-border);
+  transition: background 0.06s linear;
+}
+.ptk-tr:hover {
+  background: var(--ptk-row-hover);
+}
+
+.ptk-td {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border-right: 1px solid var(--ptk-border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ptk-td:last-child {
+  border-right: none;
+}
+
+/* ── Skeleton rows ──────────────────────────────────────────────────── */
+.ptk-skeleton {
+  background: var(--ptk-skeleton);
+  background-size: 200% 100%;
+  animation: ptk-shimmer 1.4s linear infinite;
+  height: 12px;
+  border-radius: 3px;
+  width: 80%;
+}
+@keyframes ptk-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ── States: empty / error ──────────────────────────────────────────── */
+.ptk-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  gap: 8px;
+  color: var(--ptk-muted);
+  text-align: center;
+}
+.ptk-state-error {
+  color: #dc2626;
+}
+.ptk-state button {
+  margin-top: 4px;
+  padding: 6px 12px;
+  background: var(--ptk-accent);
+  color: var(--ptk-accent-fg);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+
+/* ── Footer (pager) ─────────────────────────────────────────────────── */
+.ptk-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--ptk-border);
+  background: var(--ptk-header-bg);
+  color: var(--ptk-muted);
+  font-size: 12px;
+}
+.ptk-footer button {
+  padding: 4px 10px;
+  border: 1px solid var(--ptk-border);
+  background: var(--ptk-bg);
+  color: var(--ptk-fg);
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+.ptk-footer button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
