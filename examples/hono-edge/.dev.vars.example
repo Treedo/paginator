@@ -1,0 +1,2 @@
+DATABASE_URL = "postgres://user:pass@ep-xxx.us-east-2.aws.neon.tech/neondb?sslmode=require"
+PTK_SECRET   = "change-me-min-32-bytes-_____________"

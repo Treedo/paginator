@@ -229,6 +229,15 @@ export default function App() {
 
 ---
 
+## 🎨 Приклади (Demos)
+
+Готові full-stack застосунки для швидкого старту:
+- 🚀 **[Express + React](examples/express-react/README.md)** — класичний Express-сервер та Vite React фронтенд із підключенням до PostgreSQL в Docker.
+- ⚡ **[Fastify + React](examples/fastify-react/README.md)** — високопродуктивний бекенд за допомогою Fastify v5 із React клієнтом.
+- ☁ **[Hono + Edge + React](examples/hono-edge/README.md)** — Cloudflare Workers з Neon Serverless драйвером для роботи на Edge.
+
+---
+
 ## 🛠 Розробка
 
 ```bash

@@ -15,5 +15,11 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": []
+  "ignore": [
+    "@paginatorika/docs",
+    "@paginatorika/bench",
+    "@paginatorika-example/express-react",
+    "@paginatorika-example/fastify-react",
+    "@paginatorika-example/hono-edge"
+  ]
 }

@@ -1,0 +1,22 @@
+{
+  "name": "@paginatorika-example/hono-edge",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy:worker": "wrangler deploy",
+    "build:client": "pnpm --filter @paginatorika-example/hono-edge-client build",
+    "typecheck": "tsc --noEmit && pnpm --filter @paginatorika-example/hono-edge-client typecheck"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.9.5",
+    "@paginatorika/server": "workspace:*",
+    "hono": "^4.6.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241004.0",
+    "typescript": "^5.6.3",
+    "wrangler": "^3.78.10"
+  }
+}

@@ -1,0 +1,10 @@
+name = "paginatorika-hono-edge"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Не комітити секрети сюди. Використовуй wrangler secret put.
+
+[observability]
+enabled = true

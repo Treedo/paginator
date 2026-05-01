@@ -1,0 +1,21 @@
+{
+  "name": "@paginatorika/bench",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "tsx scripts/seed.ts",
+    "bench": "tsx scripts/bench.ts",
+    "explain": "tsx scripts/explain.ts",
+    "graph": "tsx scripts/graph.ts",
+    "all": "pnpm seed && pnpm bench && pnpm explain && pnpm graph"
+  },
+  "dependencies": {
+    "postgres": "^3.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.11",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.3"
+  }
+}

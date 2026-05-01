@@ -28,6 +28,11 @@
     "format": "biome format --write .",
     "typecheck": "turbo run typecheck",
     "clean": "turbo run clean && rm -rf node_modules",
+    "docs:dev": "pnpm --filter @paginatorika/docs dev",
+    "docs:build": "pnpm --filter @paginatorika/docs build",
+    "storybook": "pnpm --filter @paginatorika/ui storybook",
+    "storybook:build": "pnpm --filter @paginatorika/ui build-storybook",
+    "bench": "pnpm --filter @paginatorika/bench all",
     "changeset": "changeset",
     "version": "changeset version",
     "release": "turbo run build && changeset publish"

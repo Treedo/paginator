@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ptk
+      POSTGRES_PASSWORD: ptk
+      POSTGRES_DB: ptk_demo_fastify
+    ports:
+      - '5433:5432'
+    volumes:
+      - ./initdb:/docker-entrypoint-initdb.d
+      - pgdata-fastify:/var/lib/postgresql/data
+
+volumes:
+  pgdata-fastify:

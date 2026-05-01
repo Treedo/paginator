@@ -1,0 +1,16 @@
+{
+  "name": "@paginatorika-example/express-react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Приклад: Express-сервер + React-клієнт через Vite.",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,green \"pnpm --filter @paginatorika-example/express-react-server dev\" \"pnpm --filter @paginatorika-example/express-react-client dev\"",
+    "build": "pnpm --filter @paginatorika-example/express-react-server build && pnpm --filter @paginatorika-example/express-react-client build",
+    "db:seed": "pnpm --filter @paginatorika-example/express-react-server seed",
+    "typecheck": "pnpm --filter @paginatorika-example/express-react-server typecheck && pnpm --filter @paginatorika-example/express-react-client typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
