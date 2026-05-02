@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "concurrently -k -n proxy,worker -c blue,green 'node scripts/local-db-proxy.mjs' 'wrangler dev'",
+    "dev:worker": "wrangler dev",
+    "dev:proxy": "node scripts/local-db-proxy.mjs",
     "deploy:worker": "wrangler deploy",
     "build:client": "pnpm --filter @paginatorika-example/hono-edge-client build",
     "typecheck": "tsc --noEmit && pnpm --filter @paginatorika-example/hono-edge-client typecheck"
@@ -16,6 +18,8 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20241004.0",
+    "concurrently": "^9.0.0",
+    "pg": "^8.13.0",
     "typescript": "^5.6.3",
     "wrangler": "^3.78.10"
   }
