@@ -27,7 +27,7 @@
   },
   "scripts": {
     "build": "tsup && cp src/styles.css dist/styles.css",
-    "dev": "tsup --watch",
+    "dev": "cp src/styles.css dist/styles.css && tsup --watch",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:unit": "vitest run",

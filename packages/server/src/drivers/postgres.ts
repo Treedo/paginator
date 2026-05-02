@@ -15,7 +15,9 @@ export interface PostgresSqlLike {
   unsafe<T>(query: string, parameters?: readonly unknown[]): Promise<T[]> & {
     catch: <U>(fn: (e: unknown) => U) => Promise<T[] | U>;
   };
-  begin<T>(fn: (tx: PostgresSqlLike) => Promise<T>): Promise<T>;
+  begin<T>(
+    fn: (tx: PostgresSqlLike) => T | Promise<T>,
+  ): Promise<Awaited<T>>;
   listen?: (
     channel: string,
     onNotify: (payload: string) => void,
